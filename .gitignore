@@ -1,3 +1,7 @@
+# custom .gitignore for Python projects
+pjt-dev-hdegis-app-454401-b7c65a0d9543.txt
+
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
