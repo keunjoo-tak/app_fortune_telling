@@ -1,41 +1,30 @@
-# app/core/config.py
+from __future__ import annotations
 
-from functools import lru_cache
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic import Field
 
 
 class Settings(BaseSettings):
-    # ===== Application =====
-    APP_NAME: str = "ai-service"
-    APP_ENV: str = Field(default="local", description="local | dev | prod")
-    DEBUG: bool = False
+    model_config = SettingsConfigDict(env_file=None, extra="ignore")
 
-    # ===== Server =====
-    HOST: str = "0.0.0.0"
-    PORT: int = 8000
+    # Server
+    app_name: str = Field(default="fortune_telling", alias="APP_NAME")
+    api_prefix: str = Field(default="/api/v1", alias="API_PREFIX")
+    host: str = Field(default="0.0.0.0", alias="HOST")
+    port: int = Field(default=5000, alias="PORT")
+    cors_origins: str = Field(default="*", alias="CORS_ORIGINS")
 
-    # ===== AI / Model =====
-    LLM_PROVIDER: str = "openai"   # openai | vertex | local
-    LLM_MODEL: str = "gpt-4o-mini"
-    LLM_TIMEOUT: int = 60
+    # Vertex/Gemini
+    gcp_project_id: str = Field(alias="GCP_PROJECT_ID")
+    gcp_location: str = Field(default="asia-northeast3", alias="GCP_LOCATION")
+    gemini_model_name: str = Field(default="gemini-2.5-pro", alias="GEMINI_MODEL_NAME")
 
-    # ===== External =====
-    OPENAI_API_KEY: str | None = None
-    VERTEX_PROJECT_ID: str | None = None
-
-    # ===== Observability =====
-    LOG_LEVEL: str = "INFO"
-
-    class Config:
-        env_file = ".env"
-        env_file_encoding = "utf-8"
-        case_sensitive = True
+    # Storage
+    log_dir: str = Field(default="./data/logs", alias="LOG_DIR")
+    store_jsonl: bool = Field(default=True, alias="STORE_JSONL")
+    db_path: str = Field(default="./data/fortune.db", alias="DB_PATH")
+    store_db: bool = Field(default=True, alias="STORE_DB")
 
 
-@lru_cache
 def get_settings() -> Settings:
-    """
-    앱 전체에서 동일한 Settings 인스턴스를 사용하기 위한 캐시
-    """
     return Settings()

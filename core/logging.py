@@ -2,12 +2,20 @@
 
 import logging
 import sys
-from core.config import get_settings
+from app_fortune_telling.core.config import get_settings
+
+
+def configure_logging() -> None:
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S",
+    )
+    logging.getLogger("watchfiles").setLevel(logging.WARNING)
 
 
 def setup_logging() -> None:
     settings = get_settings()
-
     log_level = getattr(logging, settings.LOG_LEVEL.upper(), logging.INFO)
 
     logging.basicConfig(
